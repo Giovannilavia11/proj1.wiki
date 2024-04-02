@@ -1,3 +1,4 @@
+<hr>
 # Integrantes
 
 Felipe do Nascimento Fonseca - 10409389

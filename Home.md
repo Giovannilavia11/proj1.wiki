@@ -9,6 +9,8 @@ Giovanni Alves Lavia - 10409448
 
 # Código Fonte:
 
+<hr>
+
 #define _GNU_SOURCE
 
 #include <stdlib.h>

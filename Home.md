@@ -6,11 +6,11 @@ Giovanni Alves Lavia - 10409448
 
 <hr>
 
-
 # Código Fonte:
 
 <hr>
 
+```c
 #define _GNU_SOURCE
 
 #include <stdlib.h>
@@ -102,3 +102,4 @@ int main() {
 
     return 0;
 }
+```

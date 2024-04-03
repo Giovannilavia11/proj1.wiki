@@ -109,3 +109,7 @@ int main() {
 ### Print do Resultado do programa:
 
 ![image](https://github.com/Giovannilavia11/proj1/assets/89709011/2a10cc2b-ac92-42e7-909d-b6630b47ef93)
+
+<hr>
+
+

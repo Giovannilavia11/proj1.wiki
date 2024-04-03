@@ -103,3 +103,8 @@ int main() {
     return 0;
 }
 ```
+
+<hr>
+
+## Print do Resultado do programa:
+

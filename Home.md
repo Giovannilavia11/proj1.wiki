@@ -1,12 +1,12 @@
-# Integrantes
+# **Integrantes**
 
-Felipe do Nascimento Fonseca - RA: 10409389
+Nome: Felipe do Nascimento Fonseca - RA: 10409389
 
-Giovanni Alves Lavia - RA: 10409448
+Nome: Giovanni Alves Lavia - RA: 10409448
 
 <hr>
 
-# Código Fonte:
+# **Código Fonte:**
 
 <br>
 
@@ -106,7 +106,9 @@ int main() {
 
 <hr>
 
-### Print do Resultado do programa:
+### **Print do Resultado do programa:**
+
+<br>
 
 ![image](https://github.com/Giovannilavia11/proj1/assets/89709011/2a10cc2b-ac92-42e7-909d-b6630b47ef93)
 

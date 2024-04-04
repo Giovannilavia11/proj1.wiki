@@ -8,7 +8,7 @@ Giovanni Alves Lavia - RA: 10409448
 
 # Código Fonte:
 
-<hr>
+<br>
 
 ```c
 #define _GNU_SOURCE

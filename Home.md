@@ -11,98 +11,77 @@ Nome: Giovanni Alves Lavia - RA: 10409448
 <br>
 
 ```c
-#define _GNU_SOURCE
-
-#include <stdlib.h>
 #include <stdio.h>
-#include <malloc.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <signal.h>
-#include <sched.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
 #include <semaphore.h>
 
-// 64kB stack
-#define FIBER_STACK (1024*64)
+#define NUM_TRANSACOES 100 // Define o número de transações
 
-struct c {
-    int saldo;
+struct Conta {
+int saldo;
 };
 
-typedef struct c conta;
-conta from, to;
+typedef struct Conta Conta; // Define um tipo de dado 'Conta' que armazena o saldo
 
-int valor;
+Conta conta1, conta2; // Declara duas variáveis do tipo Conta para representar as contas
+sem_t mutex; // Declara um semáforo para sincronização
 
-sem_t mutex;
+void *transferencia(void *arg) { // Define a função para realizar a transferência
+int valor = *((int *)arg); // Obtém o valor a ser transferido da thread principal
 
-// The child thread will execute this function
-int transferencia(void *arg) {
-    sem_wait(&mutex); // Entrando na região crítica
+sem_wait(&mutex); // Bloqueia o semáforo para acesso exclusivo
 
-    if (from.saldo >= valor) {
-        from.saldo -= valor;
-        to.saldo += valor;
-    }
+if (conta1.saldo >= valor) { // Verifica se há saldo suficiente na conta 1
+    conta1.saldo -= valor; // Deduz o valor transferido da conta 1
+    conta2.saldo += valor; // Adiciona o valor transferido à conta 2
 
-    printf("Transferência concluída com sucesso! \n");
-    printf("Saldo de c1: %d\n", from.saldo);
-    printf("Saldo de c2: %d\n", to.saldo);
+    printf("Transferência concluída com sucesso!\n");
+    printf("Saldo de conta1: %d\n", conta1.saldo); // Exibe o saldo atual da conta 1
+    printf("Saldo de conta2: %d\n", conta2.saldo); // Exibe o saldo atual da conta 2
+} else {
+    printf("Saldo insuficiente para transferência.\n"); // Se não houver saldo suficiente, imprime uma mensagem
+}
 
-    sem_post(&mutex); // Saindo da região crítica
-
-    return 0;
+sem_post(&mutex); // Libera o semáforo para outros processos
+pthread_exit(NULL); // Encerra a thread
 }
 
 int main() {
-    void *stack;
-    pid_t pid;
-    int i;
+pthread_t threads[NUM_TRANSACOES]; // Declara um array de threads para armazenar IDs das threads
+int valores[NUM_TRANSACOES]; // Declara um array para armazenar os valores das transações
+int i;
 
-    // Inicializando o semáforo
-    sem_init(&mutex, 0, 1);
+// Inicializando as contas com saldo 100
+conta1.saldo = 200;
+conta2.saldo = 200;
 
-    // Allocate the stack
-    stack = malloc(FIBER_STACK);
-    if (stack == 0) {
-        perror("malloc: could not allocate stack");
-        exit(1);
+// Inicializando o semáforo
+sem_init(&mutex, 0, 1);
+
+// Criando threads para realizar as transações
+for (i = 0; i < NUM_TRANSACOES; i++) {
+    valores[i] = 5; // Define o valor fixo de transferência para cada transação
+
+    if (pthread_create(&threads[i], NULL, transferencia, &valores[i]) != 0) { // Cria uma nova thread para cada transação
+        perror("Erro ao criar thread.");
+        exit(EXIT_FAILURE);
     }
-
-    // Todas as contas começam com saldo 100
-    from.saldo = 100;
-    to.saldo = 100;
-
-    printf("Transferindo 10 para a conta c2\n");
-    valor = 10;
-
-    for (i = 0; i < 100; i++) { // Ajuste para permitir até 100 transações simultâneas
-        // Call the clone system call to create the child thread
-        pid = clone(&transferencia, (char *)stack + FIBER_STACK,
-                    SIGCHLD | CLONE_FS | CLONE_FILES | CLONE_SIGHAND | CLONE_VM, 0);
-
-        if (pid == -1) {
-            perror("clone");
-            exit(2);
-        }
-    }
-
-    // Aguardando todas as transações serem concluídas
-    for (i = 0; i < 100; i++) {
-        wait(NULL);
-    }
-
-    // Liberando o semáforo
-    sem_destroy(&mutex);
-
-    // Free the stack
-    free(stack);
-
-    printf("Transferências concluídas e memória liberada. \n");
-
-    return 0;
 }
-```
+
+// Aguardando todas as threads serem concluídas
+for (i = 0; i < NUM_TRANSACOES; i++) {
+    pthread_join(threads[i], NULL); // Espera cada thread terminar sua execução
+}
+
+// Destruindo o semáforo
+sem_destroy(&mutex); // Libera os recursos do semáforo
+
+printf("Transferências concluídas.\n"); // Imprime uma mensagem de conclusão
+
+return 0;
+}```
 
 <hr>
 

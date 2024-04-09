@@ -90,7 +90,8 @@ return 0;
 
 <br>
 
-![image](https://github.com/Giovannilavia11/proj1/assets/89709011/2a10cc2b-ac92-42e7-909d-b6630b47ef93)
+![image](https://github.com/Giovannilavia11/proj1/assets/89709011/01b9fbb9-eb94-4d4c-af5d-cc73f70c5777)
+
 
 <hr>
 

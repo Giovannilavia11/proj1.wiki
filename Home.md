@@ -81,7 +81,8 @@ sem_destroy(&mutex); // Libera os recursos do semáforo
 printf("Transferências concluídas.\n"); // Imprime uma mensagem de conclusão
 
 return 0;
-}```
+}
+```
 
 <hr>
 
